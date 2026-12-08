@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#181b18">
+  <meta name="description" content="A small, offline, temporary task inbox.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Daydrop</title>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="eyebrow"><span class="mark" aria-hidden="true"></span> A TEMPORARY SPACE</div>
+      <h1>Daydrop<span>.</span></h1>
+      <p>Drop it here. Clear it when done.</p>
+    </header>
+    <section class="inbox" aria-label="Tasks">
+      <div id="empty" class="empty">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M15 22h34l7 16v13H8V38l7-16Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 38h15l4 6h10l4-6h15M32 8v20m-7-7 7 7 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p>Nothing on your mind.</p>
+        <small>Tap + to drop a task or an idea.</small>
+      </div>
+      <div id="tasks" class="tasks"></div>
+    </section>
+  </main>
+  <div class="dock"><button id="add" class="add" type="button" aria-label="Add a task"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>New drop</span></button></div>
+  <dialog id="composer" aria-labelledby="composer-title">
+    <form id="form" class="sheet">
+      <div class="handle" aria-hidden="true"></div>
+      <div class="sheet-head"><h2 id="composer-title">New drop</h2><button class="icon-button" id="close" type="button" aria-label="Cancel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+      <label for="description">What's on your mind?</label>
+      <textarea id="description" placeholder="Write anything…" rows="4" maxlength="2000" required></textarea>
+      <label for="due">Complete by</label>
+      <input id="due" type="datetime-local" required>
+      <p class="hint">Every drop disappears 24 hours after creation.</p>
+      <button type="submit" class="save">Drop it <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <template id="task-template">
+    <article class="task" tabindex="-1">
+      <p class="description"></p>
+      <div class="task-foot"><time class="due"></time><button class="delete icon-button" type="button" aria-label="Delete task"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    </article>
+  </template>
+</body>
+</html>
