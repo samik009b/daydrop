@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Daydrop</string>
+    <string name="title_activity_main">Daydrop</string>
+    <string name="package_name">com.daydrop.app</string>
+    <string name="custom_url_scheme">com.daydrop.app</string>
+</resources>

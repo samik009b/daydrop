@@ -1,0 +1,19 @@
+{
+  "name": "daydrop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "cap:sync": "npm run build && cap sync android",
+    "android": "npm run cap:sync && cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "~7.4.3",
+    "@capacitor/core": "~7.4.3",
+    "@capacitor/local-notifications": "~7.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "~7.4.3",
+    "vite": "~7.2.2"
+  }
+}

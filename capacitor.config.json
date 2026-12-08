@@ -1,0 +1,8 @@
+{
+  "appId": "com.daydrop.app",
+  "appName": "Daydrop",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}
